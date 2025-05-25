@@ -55,6 +55,18 @@ async function run() {
       res.send(result);
     })
 
+    app.put('/plants/:id', async (req, res) => {
+      const id = req.params.id;
+      const plant = req.body;
+      const filter = { _id: new ObjectId(id) };
+      const options = { upsert: true };
+      const updateDoc = {
+        $set: plant
+      }
+      const result = await plantsCollection.updateOne(filter, updateDoc, options);
+      res.send(result);
+    })
+
 
     app.delete('/plants/:id', async (req, res) => {
       const id = req.params.id;
