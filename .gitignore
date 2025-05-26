@@ -1,8 +1,8 @@
-# Environment variables file
-.env
-
 # Node.js dependencies
 node_modules/
+
+# Environment variables file
+.env
 
 # Vercel deployment folder
 .vercel/
